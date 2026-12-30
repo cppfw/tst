@@ -1,8 +1,14 @@
 #include "../../src/tst/set.hpp"
 #include "../../src/tst/check.hpp"
 
+#include <iostream>
+
 namespace{
 const tst::set set("failing_checks", [](auto& suite){
+    suite.add("leave_hex", {tst::flag::no_parallel}, [](){
+        std::cout << std::hex;
+    });
+
     suite.add("check", [](){
         tst::check(false, [&](auto& o){o << "Hello world!";}, SL);
     });

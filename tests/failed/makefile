@@ -37,4 +37,7 @@ this_test_ld_path := ../../src/out/$(c)
 this_test_cmd := echo "" | $(prorab_this_name) --jobs=$(prorab_nproc) --junit-out=out/$(c)/junit.xml || true && myci-warning.sh "NOT A REAL FAILURES! Just testing how test cases fail."
 $(eval $(prorab-test))
 
+this_test_cmd := sh check_output.sh $(prorab_this_name)
+$(eval $(prorab-test))
+
 $(eval $(call prorab-include, ../../src/makefile))

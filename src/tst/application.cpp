@@ -519,6 +519,16 @@ int application::run()
 	rep.print_num_tests_disabled(std::cout);
 	rep.print_num_tests_skipped(std::cout);
 	rep.print_num_tests_failed(std::cout);
+	if (rep.is_failed()) {
+		// Repeat the names together after all parallel output has finished.
+		for (iterator i(this->suites); i.is_valid(); i.next()) {
+			const auto result = i.info().result;
+			if (result == suite::status::failed || result == suite::status::errored) {
+				std::cout << '\t';
+				print_test_name(std::cout, i.id());
+			}
+		}
+	}
 	rep.print_num_warnings(std::cout);
 	rep.print_outcome(std::cout);
 
