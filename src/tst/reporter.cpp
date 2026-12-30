@@ -86,7 +86,7 @@ void reporter::print_num_tests_about_to_run(std::ostream& o) const
 	} else {
 		o << "running ";
 	}
-	o << actual_num << " test(s)";
+	o << std::dec << actual_num << " test(s)";
 
 	utki::assert(actual_num <= this->num_tests, SL);
 
@@ -98,7 +98,7 @@ void reporter::print_num_tests_about_to_run(std::ostream& o) const
 
 void reporter::print_num_tests_run(std::ostream& o) const
 {
-	o << "ran " << this->num_ran() << " test(s) in " << this->time_ms << " ms" << '\n';
+	o << "ran " << std::dec << this->num_ran() << " test(s) in " << this->time_ms << " ms" << '\n';
 }
 
 void reporter::print_num_tests_passed(std::ostream& o) const

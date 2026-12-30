@@ -54,6 +54,9 @@ void tst::validate_id(std::string_view id)
 
 void tst::print_warning(std::ostream& o, const std::string& message)
 {
+	if (settings::inst().list_tests) {
+		return;
+	}
 	std::stringstream ss;
 	if (settings::inst().colored_output) {
 		ss << "\033[1;35mwarning\033[0m: ";

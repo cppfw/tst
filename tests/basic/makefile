@@ -37,6 +37,12 @@ $(eval $(prorab-test))
 this_test_cmd := cat run_list.txt | $(prorab_this_name) --junit-out=out/$(c)/junit_run_list.xml --skipped --passed --outcome --run-list-stdin
 $(eval $(prorab-test))
 
+# Discovery output is a run list, even if a suite is empty.
+this_test_cmd := $(prorab_this_name) --no-color --list-tests > out/$(c)/list.txt && \
+                 grep -q '^empty_suite' out/$(c)/list.txt && \
+                 ! grep -q '^warning:' out/$(c)/list.txt
+$(eval $(prorab-test))
+
 # run one suite
 this_test_cmd := cat run_list.txt | $(prorab_this_name) --skipped --passed --outcome --run-list-stdin --suite=check_pointers
 $(eval $(prorab-test))
